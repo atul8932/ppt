@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact of Social Media on Youth and Society</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { inter: ['Inter', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; overflow: hidden; background: #0f172a; }
+
+        .slide { 
+            display: none; 
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            min-height: 100vh;
+        }
+        .slide.active { 
+            display: flex; 
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        .bar-animate { animation: barGrow 1s ease-out forwards; transform-origin: bottom; }
+        @keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+        .fade-in { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+
+        .progress-bar { transition: width 0.4s ease; }
+
+        .icon-box {
+            width: 56px; height: 56px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chart-bar {
+            border-radius: 6px 6px 0 0;
+            transition: height 0.8s ease;
+        }
+
+        .donut-segment {
+            fill: none;
+            stroke-width: 28;
+            stroke-linecap: round;
+            transition: stroke-dasharray 1s ease;
+        }
+
+        .nav-btn {
+            transition: all 0.2s ease;
+        }
+        .nav-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255,255,255,0.15);
+        }
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .slide-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .slide-dot.active {
+            background: #10b981;
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .glow-emerald { box-shadow: 0 0 30px rgba(16,185,129,0.3); }
+
+        ::-webkit-scrollbar { display: none; }
+
+        @media print { .slide { display: flex !important; page-break-after: always; opacity: 1 !important; transform: none !important; } }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<div class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-3" style="background: rgba(15,23,42,0.85); backdrop-filter: blur(12px);">
+    <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
+            <i data-lucide="share-2" class="w-4 h-4 text-white"></i>
+        </div>
+        <span class="text-white text-sm font-medium hidden sm:block">Social Media Impact</span>
+    </div>
+    <div class="flex items-center gap-4">
+        <span id="slideCounter" class="text-slate-400 text-xs font-mono">01 / 30</span>
+        <div class="w-32 h-1 bg-slate-700 rounded-full overflow-hidden">
+            <div id="progressBar" class="progress-bar h-full bg-emerald-500 rounded-full" style="width: 3.33%"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide Container -->
+<div id="slideContainer">
+
+    <!-- SLIDE 1: Title Slide -->
+    <div class="slide active items-center justify-center relative" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-slate-700/30 rounded-full"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-slate-700/20 rounded-full"></div>
+        </div>
+        <div class="relative z-10 text-center px-8 max-w-4xl">
+            <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 mb-8 fade-in">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                <span class="text-emerald-400 text-xs font-medium tracking-wider uppercase">Academic Presentation</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold text-white tracking-tight leading-[1.1] mb-6 fade-in stagger-1">
+                Impact of <span class="text-emerald-400">Social Media</span> on Youth and Society
+            </h1>
+            <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 fade-in stagger-2">
+                Exploring the positive influences, negative consequences, and the evolving role of digital platforms in modern life
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 fade-in stagger-3">
+                <button onclick="goToSlide(1)" class="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3 rounded-xl text-sm font-medium transition-all">
+                    <span>Begin Presentation</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <div class="flex items-center gap-3 text-slate-500 text-sm">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span>30 Slides</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-center gap-6 mt-12 fade-in stagger-4">
+                <div class="flex -space-x-2">
+                    <img src="https://picsum.photos/seed/student1/40/40.jpg" class="w-8 h-8 rounded-full border-2 border-slate-800" alt="">
+                    <img src="https://picsum.photos/seed/student2/40/40.jpg" class="w-8 h-8 rounded-full border-2 border-slate-800" alt="">
+                    <img src="https://picsum.photos/seed/student3/40/40.jpg" class="w-8 h-8 rounded-full border-2 border-slate-800" alt="">
+                </div>
+                <span class="text-slate-500 text-xs">College Research Project</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Introduction to Social Media -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="info" class="w-3 h-3"></i> Introduction
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">What is Social Media?</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3 fade-in stagger-1">
+                        <div class="icon-box bg-blue-50 mt-0.5"><i data-lucide="globe" class="w-5 h-5 text-blue-500"></i></div>
+                        <div><p class="text-slate-700 text-sm"><strong>Digital platforms</strong> enabling users to create, share, and exchange content</p></div>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-2">
+                        <div class="icon-box bg-purple-50 mt-0.5"><i data-lucide="users" class="w-5 h-5 text-purple-500"></i></div>
+                        <div><p class="text-slate-700 text-sm"><strong>Interactive networks</strong> connecting individuals and communities globally</p></div>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-3">
+                        <div class="icon-box bg-amber-50 mt-0.5"><i data-lucide="message-circle" class="w-5 h-5 text-amber-500"></i></div>
+                        <div><p class="text-slate-700 text-sm"><strong>Real-time communication</strong> through text, images, video, and audio</p></div>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-4">
+                        <div class="icon-box bg-rose-50 mt-0.5"><i data-lucide="smartphone" class="w-5 h-5 text-rose-500"></i></div>
+                        <div><p class="text-slate-700 text-sm"><strong>Accessible anywhere</strong> via smartphones, tablets, and computers</p></div>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-4 bg-gradient-to-tr from-emerald-50 to-blue-50 rounded-2xl blur-xl opacity-60"></div>
+                <img src="https://picsum.photos/seed/socialmedia-intro/600/450.jpg" class="relative rounded-2xl shadow-lg w-full object-cover" alt="Social Media">
+                <div class="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg p-4 flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                        <i data-lucide="trending-up" class="w-5 h-5 text-emerald-600"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500">Global Users</p>
+                        <p class="text-lg font-bold text-slate-900">4.9 Billion</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Evolution of Social Media -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="history" class="w-3 h-3"></i> Timeline
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Evolution of Social Media</h2>
+                <p class="text-slate-500 text-sm mt-2">From basic forums to immersive platforms</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="bg-white rounded-xl p-4 text-center card-hover shadow-sm fade-in stagger-1">
+                    <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center mx-auto mb-3"><span class="text-sm font-bold text-slate-600">97</span></div>
+                    <p class="text-xs font-bold text-slate-900">SixDegrees</p>
+                    <p class="text-[10px] text-slate-500 mt-1">First social network</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 text-center card-hover shadow-sm fade-in stagger-2">
+                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-3"><span class="text-sm font-bold text-blue-600">04</span></div>
+                    <p class="text-xs font-bold text-slate-900">Facebook</p>
+                    <p class="text-[10px] text-slate-500 mt-1">College network</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 text-center card-hover shadow-sm fade-in stagger-3">
+                    <div class="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center mx-auto mb-3"><span class="text-sm font-bold text-sky-600">06</span></div>
+                    <p class="text-xs font-bold text-slate-900">Twitter</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Micro-blogging era</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 text-center card-hover shadow-sm fade-in stagger-4">
+                    <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center mx-auto mb-3"><span class="text-sm font-bold text-pink-600">10</span></div>
+                    <p class="text-xs font-bold text-slate-900">Instagram</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Photo sharing</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 text-center card-hover shadow-sm fade-in stagger-5">
+                    <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3"><span class="text-sm font-bold text-red-600">17</span></div>
+                    <p class="text-xs font-bold text-slate-900">TikTok</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Short video revolution</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 text-center card-hover shadow-sm fade-in stagger-6">
+                    <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mx-auto mb-3"><i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i></div>
+                    <p class="text-xs font-bold text-slate-900">AI Era</p>
+                    <p class="text-[10px] text-slate-500 mt-1">2023+ Smart feeds</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Popular Platforms -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-purple-50 text-purple-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="layout-grid" class="w-3 h-3"></i> Overview
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Popular Social Media Platforms</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100/50 rounded-xl p-5 text-center card-hover border border-blue-100">
+                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="facebook" class="w-6 h-6 text-white"></i></div>
+                    <p class="text-sm font-bold text-slate-900">Facebook</p>
+                    <p class="text-[10px] text-slate-500 mt-1">3.0B+ Users</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Social networking</p>
+                </div>
+                <div class="bg-gradient-to-br from-pink-50 to-orange-50 rounded-xl p-5 text-center card-hover border border-pink-100">
+                    <div class="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-500 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="instagram" class="w-6 h-6 text-white"></i></div>
+                    <p class="text-sm font-bold text-slate-900">Instagram</p>
+                    <p class="text-[10px] text-slate-500 mt-1">2.0B+ Users</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Photo & Reels</p>
+                </div>
+                <div class="bg-gradient-to-br from-sky-50 to-sky-100/50 rounded-xl p-5 text-center card-hover border border-sky-100">
+                    <div class="w-12 h-12 bg-black rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="twitter" class="w-6 h-6 text-white"></i></div>
+                    <p class="text-sm font-bold text-slate-900">X (Twitter)</p>
+                    <p class="text-[10px] text-slate-500 mt-1">600M+ Users</p>
+                    <p class="text-[10px] text-slate-400 mt-1">News & opinions</p>
+                </div>
+                <div class="bg-gradient-to-br from-red-50 to-red-100/50 rounded-xl p-5 text-center card-hover border border-red-100">
+                    <div class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="youtube" class="w-6 h-6 text-white"></i></div>
+                    <p class="text-sm font-bold text-slate-900">YouTube</p>
+                    <p class="text-[10px] text-slate-500 mt-1">2.5B+ Users</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Video platform</p>
+                </div>
+                <div class="bg-gradient-to-br from-yellow-50 to-yellow-100/50 rounded-xl p-5 text-center card-hover border border-yellow-100">
+                    <div class="w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="ghost" class="w-6 h-6 text-white"></i></div>
+                    <p class="text-sm font-bold text-slate-900">Snapchat</p>
+                    <p class="text-[10px] text-slate-500 mt-1">800M+ Users</p>
+                    <p class="text-[10px] text-slate-400 mt-1">Ephemeral content</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Usage Statistics -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="bar-chart-3" class="w-3 h-3"></i> Statistics
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Youth Usage Statistics</h2>
+                <p class="text-slate-500 text-sm mt-2">Data from Pew Research Center & DataReportal, 2024</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Bar Chart -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Daily Usage by Age Group</p>
+                    <div class="flex items-end gap-3 h-48">
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-slate-700">4.8h</span>
+                            <div class="w-full bg-gradient-to-t from-emerald-500 to-emerald-400 chart-bar" style="height: 95%"></div>
+                            <span class="text-[10px] text-slate-500">13-17</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-slate-700">4.5h</span>
+                            <div class="w-full bg-gradient-to-t from-emerald-500 to-emerald-300 chart-bar" style="height: 88%"></div>
+                            <span class="text-[10px] text-slate-500">18-24</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-slate-700">3.4h</span>
+                            <div class="w-full bg-gradient-to-t from-blue-500 to-blue-300 chart-bar" style="height: 66%"></div>
+                            <span class="text-[10px] text-slate-500">25-34</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-slate-700">2.3h</span>
+                            <div class="w-full bg-gradient-to-t from-blue-400 to-blue-200 chart-bar" style="height: 45%"></div>
+                            <span class="text-[10px] text-slate-500">35-44</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-slate-700">1.5h</span>
+                            <div class="w-full bg-gradient-to-t from-slate-400 to-slate-200 chart-bar" style="height: 30%"></div>
+                            <span class="text-[10px] text-slate-500">45-54</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <span class="text-xs font-bold text-slate-700">1.0h</span>
+                            <div class="w-full bg-gradient-to-t from-slate-300 to-slate-100 chart-bar" style="height: 20%"></div>
+                            <span class="text-[10px] text-slate-500">55+</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Key Stats -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white rounded-xl p-5 shadow-sm card-hover">
+                        <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center mb-3"><i data-lucide="smartphone" class="w-5 h-5 text-emerald-600"></i></div>
+                        <p class="text-2xl font-bold text-slate-900">95%</p>
+                        <p class="text-xs text-slate-500 mt-1">Teens have smartphone access</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm card-hover">
+                        <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-3"><i data-lucide="repeat" class="w-5 h-5 text-blue-600"></i></div>
+                        <p class="text-2xl font-bold text-slate-900">67%</p>
+                        <p class="text-xs text-slate-500 mt-1">Check social media hourly</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm card-hover">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mb-3"><i data-lucide="layers" class="w-5 h-5 text-purple-600"></i></div>
+                        <p class="text-2xl font-bold text-slate-900">7.5</p>
+                        <p class="text-xs text-slate-500 mt-1">Avg. platforms used by teens</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-5 shadow-sm card-hover">
+                        <div class="w-10 h-10 bg-rose-100 rounded-lg flex items-center justify-center mb-3"><i data-lucide="moon" class="w-5 h-5 text-rose-600"></i></div>
+                        <p class="text-2xl font-bold text-slate-900">46%</p>
+                        <p class="text-xs text-slate-500 mt-1">Say they're online "almost constantly"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: Why Youth Are Attracted -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-rose-50 text-rose-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="heart" class="w-3 h-3"></i> Psychology
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Why Youth Are Attracted</h2>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 bg-slate-50 rounded-lg p-3 fade-in stagger-1">
+                        <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="zap" class="w-4 h-4 text-yellow-600"></i></div>
+                        <p class="text-sm text-slate-700"><strong>Dopamine hits</strong> from likes and notifications</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 rounded-lg p-3 fade-in stagger-2">
+                        <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="users" class="w-4 h-4 text-blue-600"></i></div>
+                        <p class="text-sm text-slate-700"><strong>Fear of Missing Out</strong> (FOMO) drives constant checking</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 rounded-lg p-3 fade-in stagger-3">
+                        <div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i></div>
+                        <p class="text-sm text-slate-700"><strong>Identity formation</strong> — self-expression during adolescence</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 rounded-lg p-3 fade-in stagger-4">
+                        <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="globe" class="w-4 h-4 text-purple-600"></i></div>
+                        <p class="text-sm text-slate-700"><strong>Peer connection</strong> — staying in the social loop</p>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-50 rounded-lg p-3 fade-in stagger-5">
+                        <div class="w-8 h-8 bg-rose-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="film" class="w-4 h-4 text-rose-600"></i></div>
+                        <p class="text-sm text-slate-700"><strong>Entertainment</strong> — endless content tailored to interests</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://picsum.photos/seed/youth-phone/600/500.jpg" class="rounded-2xl shadow-lg w-full object-cover" alt="Youth on phone">
+                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur rounded-lg px-3 py-2 shadow-sm">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                        <span class="text-[10px] font-medium text-slate-700">Dopamine Loop Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: Positive – Communication -->
+    <div class="slide items-center justify-center" style="background: linear-gradient(135deg, #ecfdf5, #f0fdf4, #ffffff);">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center"><i data-lucide="plus" class="w-4 h-4 text-white"></i></div>
+                <span class="text-emerald-600 text-xs font-semibold uppercase tracking-wider">Positive Impact</span>
+            </div>
+            <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-8">Enhanced Communication</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover border border-emerald-100">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4"><i data-lucide="map-pin" class="w-6 h-6 text-emerald-600"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">Borderless Connection</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Connect with friends and family across the world instantly, breaking geographic barriers</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover border border-emerald-100">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4"><i data-lucide="message-square" class="w-6 h-6 text-blue-600"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">Multiple Formats</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Text, voice, video calls, stories — communicate in the way that feels most natural</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover border border-emerald-100">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4"><i data-lucide="handshake" class="w-6 h-6 text-purple-600"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">Community Building</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Find like-minded individuals, support groups, and communities for shared interests</p>
+                </div>
+            </div>
+            <div class="mt-6 bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex items-center gap-3">
+                <i data-lucide="quote" class="w-5 h-5 text-emerald-400 flex-shrink-0"></i>
+                <p class="text-xs text-emerald-800 italic">"Social media allowed me to stay connected with my family in another country during the pandemic." — College Student, 2023</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: Positive – Learning & Education -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center"><i data-lucide="plus" class="w-4 h-4 text-white"></i></div>
+                    <span class="text-emerald-600 text-xs font-semibold uppercase tracking-wider">Positive Impact</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Learning & Education</h2>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3 fade-in stagger-1">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Free educational content</strong> — YouTube tutorials, Khan Academy, Coursera</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Skill development</strong> — coding, design, languages via short-form videos</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-3">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Collaborative learning</strong> — study groups on Discord, WhatsApp, Slack</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-4">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Access to experts</strong> — direct interaction with professionals and mentors</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-5">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Micro-learning</strong> — bite-sized knowledge fits busy schedules</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative">
+                <img src="https://picsum.photos/seed/education-online/600/450.jpg" class="rounded-2xl shadow-lg w-full object-cover" alt="Online Learning">
+                <div class="absolute -bottom-3 -right-3 bg-white rounded-xl shadow-lg p-3 flex items-center gap-2">
+                    <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center"><i data-lucide="play" class="w-4 h-4 text-red-600"></i></div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-900">#LearnOnTikTok</p>
+                        <p class="text-[10px] text-slate-500">283B+ views</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: Positive – Career Opportunities -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center"><i data-lucide="plus" class="w-4 h-4 text-white"></i></div>
+                <span class="text-emerald-600 text-xs font-semibold uppercase tracking-wider">Positive Impact</span>
+            </div>
+            <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-8">Career Opportunities</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-xl p-5 shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-100 to-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i data-lucide="video" class="w-7 h-7 text-purple-600"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Content Creator</h3>
+                    <p class="text-[11px] text-slate-500">YouTube, TikTok, Instagram influencers earning full-time income</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-100 to-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i data-lucide="megaphone" class="w-7 h-7 text-blue-600"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Digital Marketing</h3>
+                    <p class="text-[11px] text-slate-500">Social media manager, SEO specialist, ad strategist roles</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-emerald-100 to-teal-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i data-lucide="briefcase" class="w-7 h-7 text-emerald-600"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Networking</h3>
+                    <p class="text-[11px] text-slate-500">LinkedIn connections leading to internships, mentorships, and jobs</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm text-center card-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i data-lucide="store" class="w-7 h-7 text-amber-600"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Entrepreneurship</h3>
+                    <p class="text-[11px] text-slate-500">E-commerce, dropshipping, personal brand businesses via social platforms</p>
+                </div>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-4">
+                <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+                    <p class="text-2xl font-bold text-emerald-600">$50M+</p>
+                    <p class="text-[10px] text-slate-500">Top creators' annual earnings</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+                    <p class="text-2xl font-bold text-blue-600">200K+</p>
+                    <p class="text-[10px] text-slate-500">Social media manager jobs on LinkedIn</p>
+                </div>
+                <div class="bg-white rounded-xl p-4 shadow-sm text-center">
+                    <p class="text-2xl font-bold text-purple-600">73%</p>
+                    <p class="text-[10px] text-slate-500">Marketers say social media is effective</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: Positive – Awareness & Activism -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1 relative">
+                <img src="https://picsum.photos/seed/activism-protest/600/450.jpg" class="rounded-2xl shadow-lg w-full object-cover" alt="Activism">
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center"><i data-lucide="plus" class="w-4 h-4 text-white"></i></div>
+                    <span class="text-emerald-600 text-xs font-semibold uppercase tracking-wider">Positive Impact</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Awareness & Activism</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-[10px] font-bold text-emerald-600">1</span></div>
+                        <p class="text-sm text-slate-700"><strong>#MeToo Movement</strong> — gave voice to millions of survivors worldwide</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-[10px] font-bold text-emerald-600">2</span></div>
+                        <p class="text-sm text-slate-700"><strong>Black Lives Matter</strong> — hashtag used over 47M times on Twitter</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-[10px] font-bold text-emerald-600">3</span></div>
+                        <p class="text-sm text-slate-700"><strong>Climate Activism</strong> — Greta Thunberg's movement amplified through social media</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-[10px] font-bold text-emerald-600">4</span></div>
+                        <p class="text-sm text-slate-700"><strong>Fundraising</strong> — GoFundMe and social campaigns raise billions for causes</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><span class="text-[10px] font-bold text-emerald-600">5</span></div>
+                        <p class="text-sm text-slate-700"><strong>Civic engagement</strong> — voter registration drives reach younger demographics</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: Positive – Creativity -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center"><i data-lucide="plus" class="w-4 h-4 text-white"></i></div>
+                <span class="text-emerald-600 text-xs font-semibold uppercase tracking-wider">Positive Impact</span>
+            </div>
+            <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-8">Creativity & Content Creation</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://picsum.photos/seed/photography-creative/400/200.jpg" class="w-full h-36 object-cover" alt="Photography">
+                    <div class="p-5">
+                        <h3 class="text-sm font-bold text-slate-900 mb-2">Photography & Visual Art</h3>
+                        <p class="text-xs text-slate-500">Filters, editing apps, and platforms like Instagram nurture visual storytelling skills</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://picsum.photos/seed/video-editing/400/200.jpg" class="w-full h-36 object-cover" alt="Video Creation">
+                    <div class="p-5">
+                        <h3 class="text-sm font-bold text-slate-900 mb-2">Video Production</h3>
+                        <p class="text-xs text-slate-500">TikTok and YouTube have turned millions of youth into skilled video editors and storytellers</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl overflow-hidden shadow-sm card-hover">
+                    <img src="https://picsum.photos/seed/music-creative/400/200.jpg" class="w-full h-36 object-cover" alt="Music">
+                    <div class="p-5">
+                        <h3 class="text-sm font-bold text-slate-900 mb-2">Music & Performance</h3>
+                        <p class="text-xs text-slate-500">Platforms like SoundCloud and TikTok launch independent music careers overnight</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 bg-white rounded-xl p-5 shadow-sm flex items-center gap-4">
+                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="sparkles" class="w-6 h-6 text-white"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-slate-900">Key Insight</p>
+                    <p class="text-xs text-slate-500">Social media has <strong>democratized creativity</strong> — anyone with a smartphone can become a creator, regardless of formal training or resources.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: Negative – Addiction -->
+    <div class="slide items-center justify-center" style="background: linear-gradient(135deg, #fef2f2, #fff1f2, #ffffff);">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center"><i data-lucide="minus" class="w-4 h-4 text-white"></i></div>
+                    <span class="text-red-600 text-xs font-semibold uppercase tracking-wider">Negative Impact</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Social Media Addiction</h2>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3 fade-in stagger-1">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Infinite scroll design</strong> exploits psychological vulnerabilities</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-2">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Variable reward system</strong> — similar mechanism to slot machines</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-3">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Withdrawal symptoms</strong> — anxiety, irritability when disconnected</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-4">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Neglect of responsibilities</strong> — school, health, relationships suffer</p>
+                    </li>
+                    <li class="flex items-start gap-3 fade-in stagger-5">
+                        <i data-lucide="alert-circle" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Sleep disruption</strong> — late-night scrolling affects 70% of teens</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative">
+                <img src="https://picsum.photos/seed/phone-addiction/600/450.jpg" class="rounded-2xl shadow-lg w-full object-cover" alt="Addiction">
+                <div class="absolute -bottom-4 left-4 right-4 bg-red-600 text-white rounded-xl p-4 shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-medium opacity-80">Teens who feel addicted</p>
+                            <p class="text-2xl font-bold">54%</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium opacity-80">Have tried to cut back</p>
+                            <p class="text-2xl font-bold">36%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: Negative – Mental Health -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center"><i data-lucide="minus" class="w-4 h-4 text-white"></i></div>
+                <span class="text-red-600 text-xs font-semibold uppercase tracking-wider">Negative Impact</span>
+            </div>
+            <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-8">Mental Health Issues</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="bg-red-50 border border-red-100 rounded-xl p-4 flex items-start gap-3">
+                        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="cloud-rain" class="w-5 h-5 text-red-600"></i></div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Depression</h3>
+                            <p class="text-xs text-slate-500 mt-1">Heavy users are 2.7x more likely to experience depression (JAMA, 2019)</p>
+                        </div>
+                    </div>
+                    <div class="bg-orange-50 border border-orange-100 rounded-xl p-4 flex items-start gap-3">
+                        <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="flame" class="w-5 h-5 text-orange-600"></i></div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Anxiety</h3>
+                            <p class="text-xs text-slate-500 mt-1">Constant comparison and notification stress elevate anxiety levels significantly</p>
+                        </div>
+                    </div>
+                    <div class="bg-purple-50 border border-purple-100 rounded-xl p-4 flex items-start gap-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="moon" class="w-5 h-5 text-purple-600"></i></div>
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Loneliness Paradox</h3>
+                            <p class="text-xs text-slate-500 mt-1">More connected digitally, yet studies show increased feelings of isolation</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 rounded-2xl p-6 text-white">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Mental Health Impact Data</p>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Anxiety linked to social media</span><span class="font-bold text-red-400">41%</span></div>
+                            <div class="w-full h-2 bg-slate-700 rounded-full"><div class="h-full bg-red-500 rounded-full" style="width: 41%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Reported depression symptoms</span><span class="font-bold text-orange-400">35%</span></div>
+                            <div class="w-full h-2 bg-slate-700 rounded-full"><div class="h-full bg-orange-500 rounded-full" style="width: 35%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Body image dissatisfaction</span><span class="font-bold text-amber-400">45%</span></div>
+                            <div class="w-full h-2 bg-slate-700 rounded-full"><div class="h-full bg-amber-500 rounded-full" style="width: 45%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Sleep problems from screen time</span><span class="font-bold text-purple-400">70%</span></div>
+                            <div class="w-full h-2 bg-slate-700 rounded-full"><div class="h-full bg-purple-500 rounded-full" style="width: 70%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="text-slate-300">Felt overwhelmed by information</span><span class="font-bold text-blue-400">56%</span></div>
+                            <div class="w-full h-2 bg-slate-700 rounded-full"><div class="h-full bg-blue-500 rounded-full" style="width: 56%"></div></div>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-4">Source: APA, 2023; Pew Research, 2024</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14: Negative – Cyberbullying -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="order-2 lg:order-1">
+                <img src="https://picsum.photos/seed/cyberbullying/600/450.jpg" class="rounded-2xl shadow-lg w-full object-cover" alt="Cyberbullying">
+            </div>
+            <div class="order-1 lg:order-2">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center"><i data-lucide="minus" class="w-4 h-4 text-white"></i></div>
+                    <span class="text-red-600 text-xs font-semibold uppercase tracking-wider">Negative Impact</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Cyberbullying</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>59% of U.S. teens</strong> have experienced some form of cyberbullying</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>24/7 accessibility</strong> — victims can't escape bullying at home</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Anonymity</strong> — perpetrators hide behind fake accounts</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Viral amplification</strong> — harmful content spreads to thousands instantly</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Severe consequences</strong> — linked to self-harm, depression, and suicide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15: Negative – Reduced Productivity -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center"><i data-lucide="minus" class="w-4 h-4 text-white"></i></div>
+                <span class="text-red-600 text-xs font-semibold uppercase tracking-wider">Negative Impact</span>
+            </div>
+            <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-8">Reduced Productivity</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-red-50 border border-red-100 rounded-xl p-6 text-center">
+                    <div class="text-4xl font-bold text-red-600 mb-2">2+ hrs</div>
+                    <p class="text-sm font-bold text-slate-900 mb-1">Daily Time Wasted</p>
+                    <p class="text-xs text-slate-500">Average productivity loss per worker due to non-work social media use</p>
+                </div>
+                <div class="bg-orange-50 border border-orange-100 rounded-xl p-6 text-center">
+                    <div class="text-4xl font-bold text-orange-600 mb-2">23 min</div>
+                    <p class="text-sm font-bold text-slate-900 mb-1">Refocus Time</p>
+                    <p class="text-xs text-slate-500">Time needed to regain focus after each social media interruption</p>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 rounded-xl p-6 text-center">
+                    <div class="text-4xl font-bold text-amber-600 mb-2">$650B</div>
+                    <p class="text-sm font-bold text-slate-900 mb-1">Annual Cost (Global)</p>
+                    <p class="text-xs text-slate-500">Estimated economic loss from social media distraction at work</p>
+                </div>
+            </div>
+            <div class="mt-6 bg-slate-900 rounded-xl p-5 flex items-center gap-4">
+                <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="timer" class="w-5 h-5 text-amber-600"></i></div>
+                <div>
+                    <p class="text-sm font-bold text-white">The Attention Fragmentation Cycle</p>
+                    <p class="text-xs text-slate-400">Check notification → Scroll feed → Lose track of time → Feel guilty → Return to task → Repeat. This cycle costs the average student <strong class="text-amber-400">3-5 hours daily</strong>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16: Negative – Privacy Issues -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-red-500 rounded-lg flex items-center justify-center"><i data-lucide="minus" class="w-4 h-4 text-white"></i></div>
+                    <span class="text-red-600 text-xs font-semibold uppercase tracking-wider">Negative Impact</span>
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Privacy Concerns</h2>
+                <div class="space-y-3">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="eye" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Data harvesting</strong> — platforms collect browsing habits, location, contacts</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="target" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Targeted advertising</strong> — personalized ads based on private data</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="database" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Data breaches</strong> — Cambridge Analytica exposed 87M Facebook users</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="fingerprint" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Digital footprint</strong> — content posted in youth can resurface years later</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="scan-face" class="w-5 h-5 text-red-500 mt-0.5 flex-shrink-0"></i>
+                        <p class="text-sm text-slate-700"><strong>Facial recognition</strong> — photos used to train AI without consent</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-sm">
+                <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">What Platforms Know About You</p>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3"><div class="w-full bg-slate-100 rounded-full h-3"><div class="bg-red-500 h-3 rounded-full" style="width:95%"></div></div><span class="text-xs font-bold text-slate-700 w-20">Location</span></div>
+                    <div class="flex items-center gap-3"><div class="w-full bg-slate-100 rounded-full h-3"><div class="bg-red-400 h-3 rounded-full" style="width:90%"></div></div><span class="text-xs font-bold text-slate-700 w-20">Interests</span></div>
+                    <div class="flex items-center gap-3"><div class="w-full bg-slate-100 rounded-full h-3"><div class="bg-orange-500 h-3 rounded-full" style="width:85%"></div></div><span class="text-xs font-bold text-slate-700 w-20">Contacts</span></div>
+                    <div class="flex items-center gap-3"><div class="w-full bg-slate-100 rounded-full h-3"><div class="bg-orange-400 h-3 rounded-full" style="width:80%"></div></div><span class="text-xs font-bold text-slate-700 w-20">Browsing</span></div>
+                    <div class="flex items-center gap-3"><div class="w-full bg-slate-100 rounded-full h-3"><div class="bg-amber-500 h-3 rounded-full" style="width:75%"></div></div><span class="text-xs font-bold text-slate-700 w-20">Emotions</span></div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-4">Approximate data collection levels based on privacy audits</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 17: Impact on Relationships -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="heart-handshake" class="w-3 h-3"></i> Relationships
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Impact on Relationships</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="thumbs-up" class="w-5 h-5 text-emerald-600"></i>
+                        <h3 class="text-sm font-bold text-emerald-800">Positive Effects</h3>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Maintaining long-distance relationships</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Reconnecting with old friends</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Finding new communities and support systems</p></li>
+                    </ul>
+                </div>
+                <div class="bg-red-50 border border-red-100 rounded-xl p-6">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="thumbs-down" class="w-5 h-5 text-red-600"></i>
+                        <h3 class="text-sm font-bold text-red-800">Negative Effects</h3>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>"Phubbing"</strong> — ignoring people for phones</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Superficial connections replacing deep bonds</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Relationship jealousy from online interactions</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Decreased face-to-face communication skills</p></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6 bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex items-center gap-3">
+                <i data-lucide="quote" class="w-5 h-5 text-indigo-400 flex-shrink-0"></i>
+                <p class="text-xs text-indigo-800 italic">"The most common complaint in couples therapy today is: 'They're always on their phone.'" — Dr. John Gottman, Relationship Researcher</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 18: Impact on Academic Performance -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="graduation-cap" class="w-3 h-3"></i> Academics
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Impact on Academic Performance</h2>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-red-100 rounded-lg flex items-center justify-center"><i data-lucide="trending-down" class="w-4 h-4 text-red-600"></i></div>
+                        <h3 class="text-sm font-bold text-slate-900">Lower GPA</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">Students using social media >3 hrs/day score <strong>0.3 GPA points lower</strong> on average</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center"><i data-lucide="brain" class="w-4 h-4 text-orange-600"></i></div>
+                        <h3 class="text-sm font-bold text-slate-900">Reduced Attention Span</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">Average student attention span dropped from <strong>12 sec to 8 sec</strong> — below a goldfish</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-sm card-hover">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center"><i data-lucide="book-open" class="w-4 h-4 text-amber-600"></i></div>
+                        <h3 class="text-sm font-bold text-slate-900">Less Study Time</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed"><strong>64% of students</strong> report social media directly replacing their study time</p>
+                </div>
+            </div>
+            <div class="mt-6 grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-center gap-4">
+                    <div class="text-3xl font-bold text-emerald-600">+15%</div>
+                    <p class="text-xs text-slate-600">Students who limited social media showed <strong>improvement in grades</strong> within one semester</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-center gap-4">
+                    <div class="text-3xl font-bold text-red-600">-20%</div>
+                    <p class="text-xs text-slate-600">Drop in reading comprehension for heavy social media users compared to light users</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 19: Social Media & Self-Image -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-pink-50 text-pink-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="mirror" class="w-3 h-3"></i> Self-Image
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Social Media & Self-Image</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="image" class="w-4 h-4 text-pink-600"></i></div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Filtered Reality</p>
+                            <p class="text-xs text-slate-500">Face filters, editing apps create unrealistic beauty standards</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="scale" class="w-4 h-4 text-purple-600"></i></div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Social Comparison</p>
+                            <p class="text-xs text-slate-500">Constantly comparing oneself to curated "highlight reels"</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-rose-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="heart-crack" class="w-4 h-4 text-rose-600"></i></div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Validation Dependency</p>
+                            <p class="text-xs text-slate-500">Self-worth tied to likes, comments, and follower counts</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="utensils" class="w-4 h-4 text-amber-600"></i></div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">Eating Disorders</p>
+                            <p class="text-xs text-slate-500">"Fitspiration" and "thinspo" content linked to disordered eating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://picsum.photos/seed/self-image-mirror/600/500.jpg" class="rounded-2xl shadow-lg w-full object-cover" alt="Self Image">
+                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-pink-100 rounded-lg flex items-center justify-center flex-shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5 text-pink-600"></i></div>
+                        <p class="text-xs text-slate-700"><strong>87% of girls</strong> and <strong>65% of boys</strong> compare their bodies to images on social media (Ditch the Label, 2023)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 20: Influence on Society & Culture -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-violet-50 text-violet-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="landmark" class="w-3 h-3"></i> Society
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Influence on Society & Culture</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-start gap-4 card-hover">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="mic" class="w-6 h-6 text-blue-600"></i></div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Language & Slang</h3>
+                        <p class="text-xs text-slate-500 mt-1">"No cap," "slay," "ghosting" — social media reshapes everyday vocabulary globally</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-start gap-4 card-hover">
+                    <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="shirt" class="w-6 h-6 text-pink-600"></i></div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Fashion & Trends</h3>
+                        <p class="text-xs text-slate-500 mt-1">TikTok drives fast fashion cycles — trends go viral and fade within weeks</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-start gap-4 card-hover">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="vote" class="w-6 h-6 text-emerald-600"></i></div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Political Polarization</h3>
+                        <p class="text-xs text-slate-500 mt-1">Echo chambers and algorithmic bias reinforce existing beliefs and deepen divides</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-start gap-4 card-hover">
+                    <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="coffee" class="w-6 h-6 text-amber-600"></i></div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Consumer Behavior</h3>
+                        <p class="text-xs text-slate-500 mt-1">Influencer marketing now a $21B+ industry shaping purchasing decisions</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-start gap-4 card-hover">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="music" class="w-6 h-6 text-purple-600"></i></div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">Music Industry</h3>
+                        <p class="text-xs text-slate-500 mt-1">TikTok is now the #1 platform for music discovery — old songs regularly top charts</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm flex items-start gap-4 card-hover">
+                    <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="newspaper" class="w-6 h-6 text-red-600"></i></div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900">News Consumption</h3>
+                        <p class="text-xs text-slate-500 mt-1">55% of adults get news from social media — often without verifying sources</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 21: Spreading Information & Misinformation -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-red-50 text-red-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="alert-octagon" class="w-3 h-3"></i> Critical Issue
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">Information vs. Misinformation</h2>
+                <div class="space-y-4">
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i><h3 class="text-xs font-bold text-emerald-800">The Good</h3></div>
+                        <p class="text-xs text-slate-600">Rapid dissemination of important news, emergency alerts, and educational content</p>
+                    </div>
+                    <div class="bg-red-50 border border-red-100 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2"><i data-lucide="x-circle" class="w-4 h-4 text-red-600"></i><h3 class="text-xs font-bold text-red-800">The Bad</h3></div>
+                        <p class="text-xs text-slate-600">False news spreads <strong>6x faster</strong> than truth on Twitter (MIT, 2018)</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-100 rounded-xl p-4">
+                        <div class="flex items-center gap-2 mb-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600"></i><h3 class="text-xs font-bold text-amber-800">The Ugly</h3></div>
+                        <p class="text-xs text-slate-600">Deepfakes, AI-generated content, and coordinated disinformation campaigns</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-slate-900 rounded-2xl p-6 text-white">
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Misinformation Speed Comparison</p>
+                <div class="space-y-6">
+                    <div>
+                        <p class="text-xs text-slate-300 mb-2">False stories reach 1,500 people in</p>
+                        <div class="flex items-center gap-3">
+                            <div class="h-10 bg-gradient-to-r from-red-600 to-red-400 rounded-lg flex items-center justify-center px-4"><span class="text-sm font-bold">10 min</span></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-300 mb-2">True stories reach 1,500 people in</p>
+                        <div class="flex items-center gap-3">
+                            <div class="h-10 bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-lg flex items-center justify-center px-4"><span class="text-sm font-bold">60 min</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-700">
+                    <p class="text-xs text-slate-400"><strong class="text-white">Key factors:</strong> Emotional triggers, novelty bias, lack of fact-checking by users, algorithmic amplification of engaging (often false) content</p>
+                </div>
+                <p class="text-[10px] text-slate-600 mt-3">Source: Vosoughi, Roy, Aral — "The Spread of True and False News Online", Science, 2018</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 22: Case Study -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="file-text" class="w-3 h-3"></i> Case Study
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Real-Life Example: Molly Russell</h2>
+                <p class="text-slate-500 text-sm mt-2">A case that changed social media regulation</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-blue-500"></i> The Story</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2"><span class="text-xs text-slate-400 mt-0.5">•</span><p class="text-xs text-slate-700">Molly Russell, 14, from the UK, died by suicide in 2017</p></li>
+                        <li class="flex items-start gap-2"><span class="text-xs text-slate-400 mt-0.5">•</span><p class="text-xs text-slate-700">Her family discovered she had viewed thousands of self-harm and depression posts on Instagram</p></li>
+                        <li class="flex items-start gap-2"><span class="text-xs text-slate-400 mt-0.5">•</span><p class="text-xs text-slate-700">The coroner ruled Instagram "contributed to her death in more than a minimal way"</p></li>
+                        <li class="flex items-start gap-2"><span class="text-xs text-slate-400 mt-0.5">•</span><p class="text-xs text-slate-700">Instagram's own internal research showed it made body image worse for 1 in 3 teen girls</p></li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-sm">
+                    <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="scale" class="w-4 h-4 text-emerald-500"></i> The Impact</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">UK introduced the <strong>Online Safety Act 2023</strong></p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Instagram removed self-harm content and added sensitivity screens</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Facebook whistleblower Frances Haugen leaked documents confirming the harm</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700">Global conversation on platform responsibility for youth safety</p></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center gap-3">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500 flex-shrink-0"></i>
+                <p class="text-xs text-amber-800"><strong>Lesson:</strong> Algorithmic content recommendations can create "rabbit holes" that push vulnerable youth toward harmful content, with real-world tragic consequences.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 23: Government & Platform Regulations -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="shield" class="w-3 h-3"></i> Regulation
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Government & Platform Regulations</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
+                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center mb-4"><i data-lucide="flag" class="w-6 h-6 text-white"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">UK: Online Safety Act</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Duty of care for platforms; fines up to <strong>10% of global revenue</strong> for failing to protect children</p>
+                    <p class="text-[10px] text-blue-600 font-medium mt-2">Enacted: 2023</p>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border border-emerald-100">
+                    <div class="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center mb-4"><i data-lucide="landmark" class="w-6 h-6 text-white"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">EU: Digital Services Act</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Requires transparency in algorithms; bans targeted ads to minors</p>
+                    <p class="text-[10px] text-emerald-600 font-medium mt-2">Enacted: 2024</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100">
+                    <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mb-4"><i data-lucide="scale" class="w-6 h-6 text-white"></i></div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">US: KOSA Bill</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Kids Online Safety Act — holds platforms liable for recommending harmful content to minors</p>
+                    <p class="text-[10px] text-purple-600 font-medium mt-2">Status: Proposed 2024</p>
+                </div>
+            </div>
+            <div class="mt-6 bg-slate-50 rounded-xl p-5">
+                <p class="text-xs font-bold text-slate-900 mb-3">Platform Self-Regulation Measures:</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-blue-500"></i><span class="text-xs text-slate-600">Screen time tools</span></div>
+                    <div class="flex items-center gap-2"><i data-lucide="eye-off" class="w-4 h-4 text-emerald-500"></i><span class="text-xs text-slate-600">Content filtering</span></div>
+                    <div class="flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-purple-500"></i><span class="text-xs text-slate-600">Age verification</span></div>
+                    <div class="flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4 text-amber-500"></i><span class="text-xs text-slate-600">Well-being prompts</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 24: Tips for Responsible Use -->
+    <div class="slide items-center justify-center" style="background: linear-gradient(135deg, #ecfdf5, #f0fdf4, #ffffff);">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="lightbulb" class="w-3 h-3"></i> Solutions
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Tips for Responsible Use</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white rounded-xl p-5 shadow-sm card-hover border border-emerald-100">
+                    <div class="text-2xl mb-3">⏰</div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Set Time Limits</h3>
+                    <p class="text-xs text-slate-500">Use built-in screen time tools — aim for under 2 hours daily</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm card-hover border border-emerald-100">
+                    <div class="text-2xl mb-3">🔕</div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Turn Off Notifications</h3>
+                    <p class="text-xs text-slate-500">Disable non-essential alerts to break the dopamine loop</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm card-hover border border-emerald-100">
+                    <div class="text-2xl mb-3">🔍</div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Verify Before Sharing</h3>
+                    <p class="text-xs text-slate-500">Fact-check information before spreading it to your network</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm card-hover border border-emerald-100">
+                    <div class="text-2xl mb-3">🌱</div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Curate Your Feed</h3>
+                    <p class="text-xs text-slate-500">Unfollow accounts that make you feel bad; follow inspiring ones</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm card-hover border border-emerald-100">
+                    <div class="text-2xl mb-3">📵</div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Digital Detox</h3>
+                    <p class="text-xs text-slate-500">Take regular breaks — one day per week without social media</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm card-hover border border-emerald-100">
+                    <div class="text-2xl mb-3">🧠</div>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">Mindful Scrolling</h3>
+                    <p class="text-xs text-slate-500">Ask yourself: "Is this adding value?" before opening an app</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 25: Role of Parents & Teachers -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="users" class="w-3 h-3"></i> Guidance
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Role of Parents & Teachers</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-blue-50 border border-blue-100 rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center"><i data-lucide="home" class="w-5 h-5 text-white"></i></div>
+                        <h3 class="text-sm font-bold text-slate-900">Parents</h3>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Open dialogue</strong> — discuss online experiences without judgment</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Lead by example</strong> — model healthy social media habits</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Set boundaries</strong> — device-free zones (meals, bedrooms)</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Monitor appropriately</strong> — use parental controls for younger teens</p></li>
+                    </ul>
+                </div>
+                <div class="bg-purple-50 border border-purple-100 rounded-xl p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-purple-600 rounded-xl flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5 text-white"></i></div>
+                        <h3 class="text-sm font-bold text-slate-900">Teachers</h3>
+                    </div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Digital literacy curriculum</strong> — teach critical thinking about online content</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Integrate responsibly</strong> — use social media as a learning tool, not just entertainment</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Recognize signs</strong> — identify students struggling with cyberbullying or addiction</p></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500 mt-0.5 flex-shrink-0"></i><p class="text-xs text-slate-700"><strong>Workshop sessions</strong> — invite experts for online safety discussions</p></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 26: Future of Social Media -->
+    <div class="slide items-center justify-center" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 bg-white/10 text-emerald-400 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="rocket" class="w-3 h-3"></i> Looking Ahead
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-white tracking-tight">Future of Social Media</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 card-hover backdrop-blur">
+                    <div class="w-10 h-10 bg-emerald-500/20 rounded-lg flex items-center justify-center mb-3"><i data-lucide="glasses" class="w-5 h-5 text-emerald-400"></i></div>
+                    <h3 class="text-sm font-bold text-white mb-1">AR/VR Integration</h3>
+                    <p class="text-xs text-slate-400">Metaverse experiences replacing 2D feeds — immersive social spaces</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 card-hover backdrop-blur">
+                    <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center mb-3"><i data-lucide="bot" class="w-5 h-5 text-blue-400"></i></div>
+                    <h3 class="text-sm font-bold text-white mb-1">AI-Generated Content</h3>
+                    <p class="text-xs text-slate-400">AI avatars, deepfakes, and synthetic content will blur reality further</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 card-hover backdrop-blur">
+                    <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center mb-3"><i data-lucide="lock" class="w-5 h-5 text-purple-400"></i></div>
+                    <h3 class="text-sm font-bold text-white mb-1">Decentralized Platforms</h3>
+                    <p class="text-xs text-slate-400">Blockchain-based networks giving users control over their data</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 card-hover backdrop-blur">
+                    <div class="w-10 h-10 bg-amber-500/20 rounded-lg flex items-center justify-center mb-3"><i data-lucide="shield-check" class="w-5 h-5 text-amber-400"></i></div>
+                    <h3 class="text-sm font-bold text-white mb-1">Stricter Regulations</h3>
+                    <p class="text-xs text-slate-400">Global frameworks forcing platforms to prioritize safety over engagement</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 card-hover backdrop-blur">
+                    <div class="w-10 h-10 bg-rose-500/20 rounded-lg flex items-center justify-center mb-3"><i data-lucide="brain" class="w-5 h-5 text-rose-400"></i></div>
+                    <h3 class="text-sm font-bold text-white mb-1">Wellbeing-Centric Design</h3>
+                    <p class="text-xs text-slate-400">Shift from addictive algorithms to user-health-focused features</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 rounded-xl p-5 card-hover backdrop-blur">
+                    <div class="w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center mb-3"><i data-lucide="video" class="w-5 h-5 text-cyan-400"></i></div>
+                    <h3 class="text-sm font-bold text-white mb-1">Short-Form Dominance</h3>
+                    <p class="text-xs text-slate-400">Video-first content will continue to dominate across all platforms</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 27: Summary of Key Points -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="list-checks" class="w-3 h-3"></i> Summary
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">Key Takeaways</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="flex items-start gap-3 bg-emerald-50 rounded-xl p-4">
+                    <div class="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3 text-white"></i></div>
+                    <p class="text-xs text-slate-700">Social media <strong>enhances communication, learning, and career opportunities</strong> for youth</p>
+                </div>
+                <div class="flex items-start gap-3 bg-red-50 rounded-xl p-4">
+                    <div class="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="alert-triangle" class="w-3 h-3 text-white"></i></div>
+                    <p class="text-xs text-slate-700">It also causes <strong>addiction, mental health issues, cyberbullying, and privacy risks</strong></p>
+                </div>
+                <div class="flex items-start gap-3 bg-blue-50 rounded-xl p-4">
+                    <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="brain" class="w-3 h-3 text-white"></i></div>
+                    <p class="text-xs text-slate-700"><strong>Self-image and academic performance</strong> are significantly affected by usage patterns</p>
+                </div>
+                <div class="flex items-start gap-3 bg-purple-50 rounded-xl p-4">
+                    <div class="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="globe" class="w-3 h-3 text-white"></i></div>
+                    <p class="text-xs text-slate-700">Social media <strong>shapes culture, politics, and information flow</strong> at a societal level</p>
+                </div>
+                <div class="flex items-start gap-3 bg-amber-50 rounded-xl p-4">
+                    <div class="w-6 h-6 bg-amber-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="shield" class="w-3 h-3 text-white"></i></div>
+                    <p class="text-xs text-slate-700"><strong>Regulations are increasing</strong> globally — platforms must prioritize user safety</p>
+                </div>
+                <div class="flex items-start gap-3 bg-indigo-50 rounded-xl p-4">
+                    <div class="w-6 h-6 bg-indigo-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="heart" class="w-3 h-3 text-white"></i></div>
+                    <p class="text-xs text-slate-700"><strong>Responsible use, parental guidance, and digital literacy</strong> are essential for balance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 28: Conclusion -->
+    <div class="slide items-center justify-center bg-slate-50">
+        <div class="max-w-4xl mx-auto px-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-600 rounded-full px-3 py-1 text-xs font-medium mb-6">
+                <i data-lucide="flag" class="w-3 h-3"></i> Conclusion
+            </div>
+            <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight mb-6">The Tool is Neutral; The Use is Not</h2>
+            <p class="text-slate-600 text-sm leading-relaxed max-w-2xl mx-auto mb-8">
+                Social media is neither inherently good nor evil — it is a <strong>powerful amplifier</strong>. The same platform that connects a student to a life-changing scholarship can also trap another in a cycle of comparison and anxiety. The outcome depends on <strong>how we design, regulate, and use</strong> these tools.
+            </p>
+            <div class="grid grid-cols-3 gap-4 mb-8">
+                <div class="bg-white rounded-xl p-5 shadow-sm">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="code" class="w-6 h-6 text-emerald-600"></i></div>
+                    <p class="text-xs font-bold text-slate-900">Better Design</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Ethical algorithms that don't exploit vulnerability</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="scale" class="w-6 h-6 text-blue-600"></i></div>
+                    <p class="text-xs font-bold text-slate-900">Stronger Laws</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Accountability for platforms that harm youth</p>
+                </div>
+                <div class="bg-white rounded-xl p-5 shadow-sm">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-3"><i data-lucide="graduation-cap" class="w-6 h-6 text-purple-600"></i></div>
+                    <p class="text-xs font-bold text-slate-900">Smarter Users</p>
+                    <p class="text-[10px] text-slate-500 mt-1">Digital literacy from an early age</p>
+                </div>
+            </div>
+            <p class="text-sm text-slate-500 italic">"Technology is a useful servant but a dangerous master." — Christian Lous Lange</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 29: References -->
+    <div class="slide items-center justify-center bg-white">
+        <div class="max-w-5xl mx-auto px-8">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-slate-100 text-slate-600 rounded-full px-3 py-1 text-xs font-medium mb-4">
+                    <i data-lucide="book-marked" class="w-3 h-3"></i> References
+                </div>
+                <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">References</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-x-8 gap-y-3">
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[1]</span>
+                    <p class="text-[11px] text-slate-600">Pew Research Center (2024). "Teens, Social Media and Technology."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[2]</span>
+                    <p class="text-[11px] text-slate-600">DataReportal (2024). "Global Digital Overview."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[3]</span>
+                    <p class="text-[11px] text-slate-600">Vosoughi, Roy, Aral (2018). "The Spread of True and False News." Science.</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[4]</span>
+                    <p class="text-[11px] text-slate-600">JAMA Psychiatry (2019). "Social Media Use and Depression in Young Adults."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[5]</span>
+                    <p class="text-[11px] text-slate-600">APA (2023). "Health Advisory on Social Media Use in Adolescence."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[6]</span>
+                    <p class="text-[11px] text-slate-600">The Wall Street Journal (2021). "Facebook Knows Instagram Is Toxic for Teen Girls."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[7]</span>
+                    <p class="text-[11px] text-slate-600">Ditch the Label (2023). "Annual Cyberbullying Survey."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[8]</span>
+                    <p class="text-[11px] text-slate-600">UK Government (2023). "Online Safety Act 2023."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[9]</span>
+                    <p class="text-[11px] text-slate-600">European Commission (2024). "Digital Services Act — Implementation."</p>
+                </div>
+                <div class="flex items-start gap-3 py-2 border-b border-slate-100">
+                    <span class="text-[10px] font-mono text-slate-400 flex-shrink-0">[10]</span>
+                    <p class="text-[11px] text-slate-600">Twenge, J. (2023). "Generations: The Real Differences." Atria Books.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 30: Thank You -->
+    <div class="slide items-center justify-center relative" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 right-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 left-20 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative z-10 text-center px-8 max-w-3xl">
+            <div class="w-20 h-20 bg-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-8 glow-emerald">
+                <i data-lucide="heart" class="w-10 h-10 text-white"></i>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4">Thank You!</h1>
+            <p class="text-slate-400 text-lg mb-8">Questions & Discussion</p>
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+                <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl px-5 py-3 flex items-center gap-3">
+                    <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-sm text-slate-300">your.email@college.edu</span>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/10 rounded-xl px-5 py-3 flex items-center gap-3">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                    <span class="text-sm text-slate-300">Open for Q&A</span>
+                </div>
+            </div>
+            <p class="text-slate-600 text-xs">Stay connected. Stay responsible. Stay human.</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Navigation Controls -->
+<div class="fixed bottom-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4" style="background: linear-gradient(to top, rgba(15,23,42,0.95), transparent); pointer-events: none;">
+    <button onclick="prevSlide()" class="nav-btn flex items-center gap-2 bg-white/10 backdrop-blur border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm font-medium pointer-events-auto">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">Previous</span>
+    </button>
+    <div id="dotsContainer" class="flex items-center gap-1.5 pointer-events-auto overflow-hidden max-w-xs">
+        <!-- Dots generated by JS -->
+    </div>
+    <button onclick="nextSlide()" class="nav-btn flex items-center gap-2 bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-sm font-medium pointer-events-auto">
+        <span class="hidden sm:inline">Next</span>
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+    </button>
+</div>
+
+<!-- Keyboard hint -->
+<div id="keyHint" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 bg-slate-800/90 backdrop-blur text-slate-400 text-[10px] px-3 py-1.5 rounded-full flex items-center gap-3 transition-opacity duration-500" style="pointer-events: none;">
+    <span class="flex items-center gap-1"><kbd class="bg-slate-700 px-1.5 py-0.5 rounded text-[9px] font-mono">←</kbd><kbd class="bg-slate-700 px-1.5 py-0.5 rounded text-[9px] font-mono">→</kbd> Navigate</span>
+    <span class="flex items-center gap-1"><kbd class="bg-slate-700 px-1.5 py-0.5 rounded text-[9px] font-mono">F</kbd> Fullscreen</span>
+</div>
+
+<script>
+    lucide.createIcons();
+
+    let currentSlide = 0;
+    const totalSlides = 30;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dotsContainer');
+
+    // Generate dots
+    for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slide-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+    }
+
+    function updateUI() {
+        const num = String(currentSlide + 1).padStart(2, '0');
+        document.getElementById('slideCounter').textContent = `${num} / ${totalSlides}`;
+        document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+        const dots = dotsContainer.querySelectorAll('.slide-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+
+        // Scroll dots to keep active dot visible
+        const activeDot = dots[currentSlide];
+        if (activeDot) {
+            const containerRect = dotsContainer.getBoundingClientRect();
+            const dotRect = activeDot.getBoundingClientRect();
+            const scrollLeft = dotRect.left - containerRect.left - containerRect.width / 2 + dotRect.width / 2;
+            dotsContainer.scrollLeft += scrollLeft;
+        }
+    }
+
+    function goToSlide(index) {
+        if (index < 0 || index >= totalSlides || index === currentSlide) return;
+
+        const currentEl = slides[currentSlide];
+        const nextEl = slides[index];
+
+        currentEl.classList.remove('active');
+        currentEl.classList.add('exit-left');
+
+        setTimeout(() => {
+            currentEl.classList.remove('exit-left');
+            currentEl.style.display = 'none';
+            
+            nextEl.style.display = 'flex';
+            nextEl.style.opacity = '0';
+            nextEl.style.transform = index > currentSlide ? 'translateX(40px)' : 'translateX(-40px)';
+            
+            requestAnimationFrame(() => {
+                nextEl.classList.add('active');
+                nextEl.style.opacity = '1';
+                nextEl.style.transform = 'translateX(0)';
+            });
+
+            currentSlide = index;
+            updateUI();
+
+            // Re-trigger fade-in animations
+            nextEl.querySelectorAll('.fade-in').forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight;
+                el.style.animation = '';
+            });
+        }, 200);
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+        if (e.key === 'f' || e.key === 'F') {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
+        }
+        if (e.key === 'Home') { e.preventDefault(); goToSlide(0); }
+        if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides - 1); }
+    });
+
+    // Touch support
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+    document.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+    });
+
+    // Hide keyboard hint after 5 seconds
+    setTimeout(() => {
+        const hint = document.getElementById('keyHint');
+        if (hint) hint.style.opacity = '0';
+    }, 5000);
+
+    updateUI();
+</script>
+
+</body>
+</html>
